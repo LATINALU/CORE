@@ -1,0 +1,10 @@
+{
+  "name": "filesystem-mcp",
+  "description": "Model Context Protocol server for file system operations",
+  "version": "1.0.0",
+  "author": "claude-code-templates",
+  "tags": ["mcp", "filesystem", "file-operations"],
+  "command": "npx -y @modelcontextprotocol/server-filesystem",
+  "args": ["/Users"],
+  "env": {}
+}

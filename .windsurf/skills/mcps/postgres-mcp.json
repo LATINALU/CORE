@@ -1,0 +1,11 @@
+{
+  "name": "postgres-mcp",
+  "description": "Model Context Protocol server for PostgreSQL database operations",
+  "version": "1.0.0",
+  "author": "claude-code-templates",
+  "tags": ["mcp", "postgres", "database", "sql"],
+  "command": "npx -y @modelcontextprotocol/server-postgres",
+  "env": {
+    "POSTGRES_CONNECTION_STRING": "${DATABASE_URL}"
+  }
+}

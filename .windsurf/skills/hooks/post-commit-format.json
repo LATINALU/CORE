@@ -1,0 +1,33 @@
+---
+name: post-commit-format
+description: Format code after commits for consistent style
+trigger: post-commit
+tags: [formatting, post-commit, prettier, style]
+author: claude-code-templates
+version: 1.0.0
+---
+
+# Post-commit Format Hook
+
+Format code after commits for consistent style.
+
+## Configuration
+
+```json
+{
+  "stages": ["post-commit"],
+  "commands": [
+    {
+      "name": "Format Staged",
+      "command": "npx prettier --write $(git diff --cached --name-only)",
+      "files": "\\.(ts|js|tsx|jsx|json|md|yaml)$",
+      "pass": "continue"
+    }
+  ]
+}
+```
+
+## Actions
+
+1. Format all staged files
+2. Update staging area with formatted code

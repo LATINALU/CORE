@@ -1,0 +1,42 @@
+---
+name: pre-commit-lint
+description: Automatically lint code before git commits to ensure quality
+trigger: pre-commit
+tags: [lint, quality, pre-commit, eslint, git]
+author: claude-code-templates
+version: 1.0.0
+---
+
+# Pre-commit Lint Hook
+
+Automatically run linter before commits to ensure code quality.
+
+## Configuration
+
+```json
+{
+  "stages": ["pre-commit"],
+  "commands": [
+    {
+      "name": "ESLint",
+      "command": "npx eslint --ext .ts,.js,.tsx,.jsx",
+      "files": "\\.(ts|js|tsx|jsx)$",
+      "pass": "fail"
+    },
+    {
+      "name": "Prettier",
+      "command": "npx prettier --check",
+      "files": "\\.(ts|js|tsx|jsx|json|md|yaml)$",
+      "pass": "fail"
+    }
+  ],
+  "failFast": true
+}
+```
+
+## Actions
+
+1. Run ESLint on staged files
+2. Run Prettier format check
+3. Fail if any check fails
+4. Auto-fix simple issues if possible

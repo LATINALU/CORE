@@ -1,0 +1,35 @@
+---
+name: pre-commit-tests
+description: Run tests before git commits to prevent breaking changes
+trigger: pre-commit
+tags: [testing, pre-commit, jest, quality, git]
+author: claude-code-templates
+version: 1.0.0
+---
+
+# Pre-commit Tests Hook
+
+Run tests before commits to prevent breaking changes.
+
+## Configuration
+
+```json
+{
+  "stages": ["pre-commit"],
+  "commands": [
+    {
+      "name": "Unit Tests",
+      "command": "npm test -- --passWithNoTests --testPathIgnorePatterns=integration",
+      "files": "src/.*\\.test\\.(ts|js)$",
+      "pass": "fail"
+    }
+  ],
+  "failFast": false
+}
+```
+
+## Actions
+
+1. Run unit tests on changed files
+2. Report test results
+3. Fail if tests don't pass

@@ -1,0 +1,34 @@
+---
+name: prevent-force-push
+description: Prevent force pushes to main branches to protect history
+trigger: pre-push
+tags: [git, safety, history, protection]
+author: claude-code-templates
+version: 1.0.0
+---
+
+# Prevent Force Push Hook
+
+Prevent force pushes to protected branches.
+
+## Configuration
+
+```json
+{
+  "stages": ["pre-push"],
+  "protectedBranches": ["main", "master", "develop"],
+  "actions": [
+    {
+      "name": "Check force push",
+      "command": "git push --force-with-lease",
+      "pass": "fail"
+    }
+  ]
+}
+```
+
+## Actions
+
+1. Detect force push attempt
+2. Block if pushing to protected branch
+3. Show error message with alternatives

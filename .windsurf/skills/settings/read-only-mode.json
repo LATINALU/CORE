@@ -1,0 +1,13 @@
+{
+  "name": "read-only-mode",
+  "description": "Prevents file modifications, only allows reading and analysis",
+  "version": "1.0.0",
+  "author": "claude-code-templates",
+  "tags": ["safety", "read-only", "analysis"],
+  "configuration": {
+    "allowedActions": ["read", "search", "grep", "list"],
+    "blockedActions": ["write", "edit", "create", "delete", "run"],
+    "blockedPatterns": ["**/*.ts", "**/*.js", "**/*.py", "**/*.md"],
+    "notification": "Read-only mode enabled. File modifications are blocked."
+  }
+}

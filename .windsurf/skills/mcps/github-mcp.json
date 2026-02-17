@@ -1,0 +1,11 @@
+{
+  "name": "github-mcp",
+  "description": "Model Context Protocol server for GitHub operations",
+  "version": "1.0.0",
+  "author": "claude-code-templates",
+  "tags": ["mcp", "github", "git", "repository"],
+  "command": "npx -y @modelcontextprotocol/server-github",
+  "env": {
+    "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+  }
+}

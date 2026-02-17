@@ -1,0 +1,42 @@
+---
+name: security-scan
+description: Scan code for security issues before commits
+trigger: pre-commit
+tags: [security, scan, audit, vulnerabilities]
+author: claude-code-templates
+version: 1.0.0
+---
+
+# Security Scan Hook
+
+Scan code for security issues before commits.
+
+## Configuration
+
+```json
+{
+  "stages": ["pre-commit"],
+  "commands": [
+    {
+      "name": "Secrets detection",
+      "command": "npx detect-secrets scan --baseline .secrets.baseline",
+      "files": ".*",
+      "pass": "fail"
+    },
+    {
+      "name": "Vulnerability scan",
+      "command": "npm audit --production --audit-level=high",
+      "files": "package\\.json",
+      "pass": "fail"
+    }
+  ],
+  "failFast": true
+}
+```
+
+## Checks
+
+- Hardcoded API keys/tokens
+- Passwords in code
+- Known vulnerabilities
+- Insecure dependencies

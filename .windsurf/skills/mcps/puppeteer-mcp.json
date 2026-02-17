@@ -1,0 +1,9 @@
+{
+  "name": "puppeteer-mcp",
+  "description": "Model Context Protocol server for browser automation",
+  "version": "1.0.0",
+  "author": "claude-code-templates",
+  "tags": ["mcp", "browser", "automation", "puppeteer"],
+  "command": "npx -y @modelcontextprotocol/server-puppeteer",
+  "env": {}
+}

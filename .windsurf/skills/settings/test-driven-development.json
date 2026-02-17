@@ -1,0 +1,24 @@
+{
+  "name": "test-driven-development",
+  "description": "Configuration for TDD workflow - write tests before code",
+  "version": "1.0.0",
+  "author": "claude-code-templates",
+  "tags": ["tdd", "testing", "workflow"],
+  "configuration": {
+    "testFramework": "jest",
+    "patterns": {
+      "testFiles": ["**/*.test.ts", "**/*.spec.ts"],
+      "testDirectories": ["__tests__", "tests"]
+    },
+    "coverage": {
+      "threshold": 80,
+      "collectFrom": ["src"]
+    },
+    "workflow": {
+      "step1": "Write failing test",
+      "step2": "Make test pass",
+      "step3": "Refactor code",
+      "step4": "Verify all tests pass"
+    }
+  }
+}

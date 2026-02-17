@@ -1,0 +1,27 @@
+{
+  "name": "security-hardening",
+  "description": "Enhanced security settings for code analysis and generation",
+  "version": "1.0.0",
+  "author": "claude-code-templates",
+  "tags": ["security", "hardening", "safety"],
+  "configuration": {
+    "checks": {
+      "noHardcodedSecrets": true,
+      "noSQLInjection": true,
+      "noXSS": true,
+      "noCSRF": true,
+      "validateInputs": true,
+      "useParameterizedQueries": true
+    },
+    "rules": {
+      "noConsoleLog": "warn",
+      "noEval": "error",
+      "noInnerHtml": "error"
+    },
+    "headers": {
+      "csp": "default-src 'self'",
+      "xContentTypeOptions": "nosniff",
+      "xFrameOptions": "DENY"
+    }
+  }
+}
